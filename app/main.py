@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app import models  # noqa: F401
 from app.database import Base, engine
-
+from app.routers import tasks
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,7 +13,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Task Manager API", lifespan=lifespan)
-
+app.include_router(tasks.router)
 
 @app.get("/health")
 def health():
