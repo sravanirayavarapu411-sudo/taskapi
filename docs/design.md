@@ -53,11 +53,9 @@ erDiagram
         int owner_id FK
         timestamptz created_at
     }
-```​
 ```
-Note: in your file, the closing line is just three backticks. I added an invisible character above only so this message displays correctly. Type the closing fence normally.
 
-How to read `||--o{`: "exactly one user" on the left, "zero or many tasks" on the right.
+Reading `||--o{`: exactly one user on the left, zero or many tasks on the right.
 
 **Step 6: Endpoint table.**
 ```markdown
@@ -97,13 +95,3 @@ Think of "404 instead of 403" as a hotel desk that says "no such guest" instead 
 2. The Mermaid diagram will probably show as plain code in the VS Code preview. That is fine. For a quick look, install the extension **Markdown Preview Mermaid Support**, or just check it on GitHub tomorrow, which renders Mermaid automatically.
 3. Done when: all 7 sections are in the file and match this brief (same names, `owner_id`, status codes).
 
-## 5. Check questions (answer when you reply)
-1. Why does `tasks` have an `owner_id` foreign key, and what does `ON DELETE CASCADE` do?
-2. Why do we return 404 instead of 403 when user A asks for user B's task?
-3. Why do we store `password_hash` and not the password itself?
-
-## 6. Wrap-up
-- **Commit message (we will use it tomorrow, because git does not exist yet):** `docs: add initial design document`
-- **First thing tomorrow:** open Docker Desktop and create an empty GitHub repo named `taskapi` (no README, no .gitignore).
-
-Reply with your three answers, or paste any problem you hit.
