@@ -47,7 +47,9 @@ def test_login_success(client):
 )
 def test_login_fails_with_bad_credentials(client, email, password):
     client.post("/auth/register", json=USER)
-    response = client.post("/auth/login", data={"username": email, "password": password})
+    response = client.post(
+        "/auth/login", data={"username": email, "password": password}
+    )
     assert response.status_code == 401
 
 
@@ -56,5 +58,7 @@ def test_tasks_require_token(client):
 
 
 def test_tasks_reject_invalid_token(client):
-    response = client.get("/tasks", headers={"Authorization": "Bearer not-a-real-token"})
+    response = client.get(
+        "/tasks", headers={"Authorization": "Bearer not-a-real-token"}
+    )
     assert response.status_code == 401

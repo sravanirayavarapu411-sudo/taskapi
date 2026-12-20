@@ -22,6 +22,7 @@ class TaskUpdate(BaseModel):
     status: TaskStatus = TaskStatus.todo
     due_date: date | None = None
 
+
 class TaskRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -32,6 +33,7 @@ class TaskRead(BaseModel):
     due_date: date | None
     owner_id: int
     created_at: datetime
+
 
 class UserCreate(BaseModel):
     email: EmailStr

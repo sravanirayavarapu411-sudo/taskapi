@@ -28,11 +28,10 @@ def register(payload: UserCreate, db: DbSession):
     db.refresh(user)
     return user
 
+
 @router.post("/login", response_model=Token)
 def login(form: Annotated[OAuth2PasswordRequestForm, Depends()], db: DbSession):
-    user = db.scalars(
-        select(User).where(User.email == form.username.lower())
-    ).first()
+    user = db.scalars(select(User).where(User.email == form.username.lower())).first()
     if user is None or not verify_password(form.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

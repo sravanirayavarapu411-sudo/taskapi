@@ -15,6 +15,7 @@ TestingSessionLocal = sessionmaker(bind=engine)
 
 assert engine.url.database == "taskdb_test"
 
+
 @pytest.fixture(autouse=True)
 def setup_database():
     Base.metadata.create_all(bind=engine)
@@ -35,6 +36,7 @@ def client():
     app.dependency_overrides[get_db] = override_get_db
     yield TestClient(app)
     app.dependency_overrides.clear()
+
 
 @pytest.fixture()
 def make_auth_headers(client):

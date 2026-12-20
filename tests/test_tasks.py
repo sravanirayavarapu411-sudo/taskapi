@@ -12,6 +12,7 @@ def create_task(client, headers, **overrides):
     assert response.status_code == 201
     return response.json()
 
+
 def test_create_task(client, headers):
     task = create_task(
         client,
@@ -50,6 +51,7 @@ def test_create_task_invalid_input(client, headers, payload):
     response = client.post("/tasks", json=payload, headers=headers)
     assert response.status_code == 422
 
+
 def test_list_returns_only_own_tasks(client, make_auth_headers):
     headers_a = make_auth_headers("a@example.com")
     headers_b = make_auth_headers("b@example.com")
@@ -78,6 +80,7 @@ def test_list_status_filter(client, headers):
     assert {t["title"] for t in done} == {"b", "c"}
     assert client.get("/tasks?status=finished", headers=headers).status_code == 422
 
+
 def test_get_task(client, headers):
     task = create_task(client, headers, title="Find me")
     response = client.get(f"/tasks/{task['id']}", headers=headers)
@@ -92,7 +95,9 @@ def test_get_missing_task_returns_404(client, headers):
 def test_update_task(client, headers):
     task = create_task(client, headers)
     url = f"/tasks/{task['id']}"
-    response = client.put(url, json={"title": "New title", "status": "done"}, headers=headers)
+    response = client.put(
+        url, json={"title": "New title", "status": "done"}, headers=headers
+    )
     assert response.status_code == 200
     assert response.json()["title"] == "New title"
     assert client.get(url, headers=headers).json()["status"] == "done"
@@ -113,6 +118,7 @@ def test_delete_task(client, headers):
     assert response.content == b""
     assert client.get(url, headers=headers).status_code == 404
 
+
 def test_other_user_cannot_access_task(client, make_auth_headers):
     headers_a = make_auth_headers("a@example.com")
     headers_b = make_auth_headers("b@example.com")
@@ -120,7 +126,9 @@ def test_other_user_cannot_access_task(client, make_auth_headers):
     url = f"/tasks/{task['id']}"
 
     assert client.get(url, headers=headers_b).status_code == 404
-    assert client.put(url, json={"title": "Hacked"}, headers=headers_b).status_code == 404
+    assert (
+        client.put(url, json={"title": "Hacked"}, headers=headers_b).status_code == 404
+    )
     assert client.delete(url, headers=headers_b).status_code == 404
 
     still_there = client.get(url, headers=headers_a)
