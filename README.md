@@ -76,4 +76,4 @@ curl "$BASE/tasks?status=todo&page=1&page_size=10" -H "Authorization: Bearer $TO
   so task IDs cannot be probed.
 - Status is an enum, and pagination is capped at 100 per page.
 
-See [docs/design.md](docs/design.md) for the full design.  
+See [docs/design.md](docs/design.md) for the full design.
